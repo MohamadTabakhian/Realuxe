@@ -1,0 +1,14 @@
+[
+  {
+    "id": "inq-1771682409870",
+    "name": "Test User",
+    "email": "test@example.com",
+    "phone": "123456789",
+    "message": "Test inquiry",
+    "propertyId": "prop-1",
+    "propertyTitle": "Test Property",
+    "status": "new",
+    "isRead": false,
+    "createdAt": "2026-02-21T14:00:09.870Z"
+  }
+]

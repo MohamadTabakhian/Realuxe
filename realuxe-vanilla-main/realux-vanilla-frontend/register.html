@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join REALUXE Premium Real Estate - Create an account to save properties and receive personalized offers.">
+    <title>Register | REALUXE Premium Real Estate</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .auth-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--color-bg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-page::before, .auth-page::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .auth-page::before { top: -200px; left: -200px; background: var(--color-primary); }
+        .auth-page::after { bottom: -200px; right: -200px; background: var(--color-accent); }
+        
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 3rem;
+            border-radius: var(--radius-2xl);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+        
+        .auth-logo-wrapper {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.5rem;
+            background: var(--color-primary);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            font-family: var(--font-heading);
+            box-shadow: 0 8px 16px -4px rgba(11, 26, 64, 0.3);
+        }
+        
+        .auth-title { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--color-text); }
+        .auth-subtitle { font-size: 1rem; color: var(--color-text-muted); margin-bottom: 2.5rem; }
+        
+        .auth-form { text-align: left; }
+        .auth-input-group { position: relative; margin-bottom: 1.25rem; }
+        .auth-input-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-text-muted);
+            pointer-events: none;
+        }
+        .auth-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            background: var(--color-bg);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        .auth-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(11, 26, 64, 0.05);
+        }
+        
+        .auth-submit-btn { width: 100%; margin-top: 1rem; padding: 1rem; font-weight: 700; }
+        
+        .auth-footer { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--color-border-light); }
+        .auth-switch { font-size: 0.9375rem; color: var(--color-text-muted); }
+        .auth-switch a { color: var(--color-primary); font-weight: 700; text-decoration: none; margin-left: 0.5rem; }
+        .auth-switch a:hover { text-decoration: underline; }
+        
+        .auth-error {
+            padding: 0.75rem 1rem;
+            background: #fee2e2;
+            color: #dc2626;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .auth-success {
+            padding: 0.75rem 1rem;
+            background: #dcfce7;
+            color: #166534;
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-logo-wrapper">R+</div>
+            
+            <h1 class="auth-title" data-i18n="auth.register-title">Create Account</h1>
+            <p class="auth-subtitle" data-i18n="auth.register-subtitle">Join our exclusive community</p>
+
+            <div id="register-error" class="auth-error"></div>
+            <div id="register-success" class="auth-success"></div>
+
+            <form class="auth-form" id="register-form">
+                <div class="auth-input-group">
+                    <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    <input type="text" class="auth-input" placeholder="Full Name" required id="register-name" data-i18n-placeholder="auth.name">
+                </div>
+
+                <div class="auth-input-group">
+                    <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <input type="email" class="auth-input" placeholder="Email Address" required id="register-email" data-i18n-placeholder="auth.email">
+                </div>
+
+                <div class="auth-input-group">
+                    <svg class="auth-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <input type="password" class="auth-input" placeholder="Password" required id="register-password" data-i18n-placeholder="auth.password">
+                </div>
+
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="register-submit" data-i18n="auth.signup">
+                    <span>Register Now</span>
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <p class="auth-switch">
+                    <span data-i18n="auth.have-account">Already have an account?</span> <a href="login.html" data-i18n="auth.login">Sign In</a>
+                </p>
+                <p style="margin-top: 1rem;"><a href="index.html" style="color: var(--color-text-muted); font-size: 0.875rem;">← Back to Home</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { auth } from './js/auth.js';
+        import { i18n } from './js/i18n.js';
+
+        // Initialize i18n
+        i18n.init();
+
+        const registerForm = document.getElementById('register-form');
+        const errorDiv = document.getElementById('register-error');
+        const successDiv = document.getElementById('register-success');
+        const submitBtn = document.getElementById('register-submit');
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            
+            errorDiv.style.display = 'none';
+            successDiv.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Creating Account...</span>';
+            
+            const result = await auth.register(name, email, password);
+            
+            if (result.success) {
+                successDiv.textContent = result.message + ' Redirecting to login...';
+                successDiv.style.display = 'block';
+                registerForm.reset();
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                errorDiv.textContent = result.message;
+                errorDiv.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<span>Register Now</span>';
+            }
+        });
+
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    </script>
+</body>
+</html>

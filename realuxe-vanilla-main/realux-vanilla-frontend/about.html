@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about REALUXE Premium Real Estate - Our mission, heritage, and why we are Budapest's leading boutique agency.">
+    <title>About Us | REALUXE Premium Real Estate</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .about-page { padding-top: calc(var(--header-height) + 4rem); padding-bottom: 8rem; }
+        .about-content { max-width: 800px; margin: 0 auto; }
+        .about-hero { 
+            position: relative;
+            padding: 4rem;
+            border-radius: var(--radius-2xl);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            overflow: hidden;
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+        .about-hero::before, .about-hero::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.15;
+        }
+        .about-hero::before { top: -100px; left: -100px; background: var(--color-primary); }
+        .about-hero::after { bottom: -100px; right: -100px; background: var(--color-accent); }
+        
+        .about-quote {
+            position: relative;
+            z-index: 1;
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--color-text);
+        }
+        
+        .about-section { margin-bottom: 4rem; }
+        .about-section h2 { 
+            font-size: 1.75rem; 
+            margin-bottom: 1.5rem; 
+            color: var(--color-primary); 
+            font-weight: 800;
+        }
+        .about-section p { 
+            font-size: 1.125rem; 
+            line-height: 1.8; 
+            color: var(--color-text-secondary); 
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .about-card {
+            padding: 2.5rem;
+            border-radius: var(--radius-xl);
+            background: var(--color-surface);
+            border: 1px solid var(--color-border-light);
+            transition: transform var(--transition-base);
+        }
+        .about-card:hover { transform: translateY(-5px); }
+        .about-card h3 { font-size: 1.25rem; margin-bottom: 1rem; color: var(--color-text); }
+        .about-card p { font-size: 1rem; color: var(--color-text-muted); margin-bottom: 0; }
+        
+        .highlight { color: var(--color-primary); }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="header-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">R+</span>
+                    <span class="logo-text">REALUXE</span>
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link" data-i18n="nav.home">Home</a>
+                    <a href="properties.html" class="nav-link" data-i18n="nav.properties">Properties</a>
+                    <a href="index.html#services" class="nav-link" data-i18n="nav.services">Services</a>
+                    <a href="about.html" class="nav-link active" data-i18n="nav.about">About</a>
+                    <a href="index.html#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <div id="lang-switcher" class="lang-switcher">
+                        <span class="lang-active">EN</span><span>/</span><span>HU</span>
+                    </div>
+                    <button class="theme-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+                    <!-- <a href="login.html" class="btn btn-primary" id="auth-btn"><span data-i18n="nav.login">Login</span></a> -->
+                    <button class="menu-btn" id="menu-toggle"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+                </div>
+            </div>
+        </header>
+
+        <main class="about-page">
+            <div class="container about-content">
+                <h1 class="section-title" style="text-align: left; margin-bottom: 3rem;" data-i18n="about.title">
+                    About <span class="highlight">REALUXE</span>
+                </h1>
+
+                <div class="about-hero">
+                    <p class="about-quote" data-i18n="about.quote">
+                        "We believe that premium property search should be an inspiring and seamless journey."
+                    </p>
+                </div>
+
+                <div class="about-sections">
+                    <section class="about-section">
+                        <h2 data-i18n="about.heritage-title">Our Heritage</h2>
+                        <p data-i18n="about.heritage-desc">
+                            Founded in the heart of Budapest, REALUXE was born from a passion for exquisite architecture and a commitment to exceptional service. We bridge the gap between traditional real estate expertise and modern digital living.
+                        </p>
+                    </section>
+
+                    <section class="about-section">
+                        <h2 data-i18n="about.mission-title">Our Mission</h2>
+                        <p data-i18n="about.mission-desc">
+                            To provide the most curated selection of Budapest's finest properties, backed by a multilingual team of dedicated professionals who understand the nuances of the local market and the needs of international investors.
+                        </p>
+                    </section>
+
+                    <section class="about-section">
+                        <h2 data-i18n="about.why-title">Why REALUXE?</h2>
+                        <div class="about-grid">
+                            <div class="about-card">
+                                <h3 data-i18n="about.expertise-title">Local Expertise</h3>
+                                <p data-i18n="about.expertise-desc">Deep knowledge of Budapest's historical districts and emerging investment areas.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3 data-i18n="about.multilingual-title">Multilingual Guard</h3>
+                                <p data-i18n="about.multilingual-desc">Seamless communication in English, Hungarian, and more.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3 data-i18n="about.curated-title">Curated Portfolio</h3>
+                                <p data-i18n="about.curated-desc">Only properties that meet our high standards for quality and potential.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3 data-i18n="about.tech-title">Tech-Forward</h3>
+                                <p data-i18n="about.tech-desc">Modern platform designed for clarity, speed, and beautiful property presentation.</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <p data-i18n="footer.text">&copy; 2026 REALUXE Premium Real Estate. Handcrafted with obsession for quality.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Application Controller -->
+    <script src="js/main.js" type="module" defer></script>
+</body>
+</html>

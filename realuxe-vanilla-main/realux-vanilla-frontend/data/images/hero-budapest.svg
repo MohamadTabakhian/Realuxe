@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" style="stop-color:#2d3748"/>
+      <stop offset="60%" style="stop-color:#4a5568"/>
+      <stop offset="100%" style="stop-color:#c9a84c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" style="stop-color:#4a5568"/>
+      <stop offset="100%" style="stop-color:#1a3a5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#sky)"/>
+  <rect y="320" width="800" height="180" fill="url(#water)" opacity="0.8"/>
+  <!-- Buildings silhouette -->
+  <rect x="50" y="200" width="40" height="120" fill="#2d3748"/>
+  <rect x="100" y="180" width="35" height="140" fill="#2d3748"/>
+  <rect x="150" y="160" width="50" height="160" fill="#2d3748"/>
+  <rect x="210" y="220" width="30" height="100" fill="#2d3748"/>
+  <rect x="260" y="150" width="60" height="170" fill="#2d3748"/>
+  <!-- Parliament dome -->
+  <rect x="340" y="170" width="120" height="150" fill="#2d3748"/>
+  <ellipse cx="400" cy="170" rx="40" ry="30" fill="#2d3748"/>
+  <rect x="395" y="140" width="10" height="30" fill="#2d3748"/>
+  <!-- More buildings -->
+  <rect x="480" y="200" width="45" height="120" fill="#2d3748"/>
+  <rect x="540" y="190" width="55" height="130" fill="#2d3748"/>
+  <rect x="610" y="210" width="40" height="110" fill="#2d3748"/>
+  <rect x="660" y="180" width="50" height="140" fill="#2d3748"/>
+  <rect x="720" y="200" width="35" height="120" fill="#2d3748"/>
+  <!-- Bridge -->
+  <rect x="200" y="310" width="400" height="8" fill="#4a5568" rx="2"/>
+  <text x="400" y="420" text-anchor="middle" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="rgba(255,255,255,0.2)">BUDAPEST</text>
+</svg>

@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+    <head>
+        <!--
+        realuxe- Premium Real Estate
+        Super Classic Vanilla HTML / CSS / JS Implementation
+        Recreating the Next.js visual excellence with high-performance, clean code.
+    -->
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Discover exquisite premium properties in Budapest. REALUXE offers luxury living solutions tailored to your unique lifestyle."
+        />
+        <title>
+            REALUXE - Premium Real Estate | Boutique Living in Budapest
+        </title>
+
+        <!-- Design System Styles -->
+        <link rel="stylesheet" href="style.css" />
+
+        <!-- Premium Typography via Google Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap"
+            rel="stylesheet"
+        />
+    </head>
+    <body class="home-page">
+        <!--
+        MAIN APPLICATION WRAPPER
+        Houses the sticky global header, dynamic main content, and the site-wide footer.
+    -->
+        <div id="app">
+            <!-- GLOBAL NAVIGATION BAR -->
+            <header class="header">
+                <div class="header-container">
+                    <!-- Branding -->
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">R+</span>
+                        <span class="logo-text">REALUXE</span>
+                    </a>
+
+                    <!-- Desktop Navigation Menu -->
+                    <nav class="nav">
+                        <a
+                            href="index.html"
+                            class="nav-link active"
+                            data-i18n="nav.home"
+                            >Home</a
+                        >
+                        <a
+                            href="properties.html"
+                            class="nav-link"
+                            data-i18n="nav.properties"
+                            >Properties</a
+                        >
+                        <a
+                            href="services.html"
+                            class="nav-link"
+                            data-i18n="nav.services"
+                            >Services</a
+                        >
+                        <a
+                            href="about.html"
+                            class="nav-link"
+                            data-i18n="nav.about"
+                            >About</a
+                        >
+                        <a
+                            href="contact.html"
+                            class="nav-link"
+                            data-i18n="nav.contact"
+                            >Contact</a
+                        >
+                    </nav>
+
+                    <!-- UI Interaction Controls -->
+                    <div class="header-actions">
+                        <!-- Language Switcher Token -->
+                        <div id="lang-switcher" class="lang-switcher">
+                            <span class="lang-active">EN</span>
+                            <span>/</span>
+                            <span>HU</span>
+                        </div>
+
+                        <!-- Theme Toggle (Dark/Light Mode) -->
+                        <button
+                            class="theme-btn"
+                            id="theme-toggle"
+                            aria-label="Toggle theme"
+                        >
+                            <!-- Icon dynamically injected by js/main.js -->
+                        </button>
+
+                        <!-- Primary Call-to-Action -->
+                        <!-- <a
+                            href="login.html"
+                            class="btn btn-primary"
+                            id="auth-btn"
+                        >
+                            <span data-i18n="nav.login">Login</span>
+                        </a> -->
+
+                        <!-- Mobile Navigation Trigger -->
+                        <button
+                            class="menu-btn"
+                            id="menu-toggle"
+                            aria-label="Toggle menu"
+                        >
+                            <svg
+                                width="24"
+                                height="24"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <!--
+                HERO SECTION
+                The initial visual impact area featuring a large photographic background,
+                premium typography, and the property search interface.
+            -->
+                <section class="hero">
+                    <div class="hero-background"></div>
+                    <div class="hero-overlay"></div>
+                    <div class="hero-silhouette"></div>
+
+                    <div class="container hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title" data-i18n="hero.title">
+                                Find Your Premium<br />
+                                <span
+                                    class="hero-subtitle"
+                                    data-i18n="hero.subtitle"
+                                    >Dream Lifestyle</span
+                                >
+                            </h1>
+                            <p
+                                class="hero-description"
+                                data-i18n="hero.subtitle"
+                            >
+                                Experience the peak of luxury living with
+                                REALUXE. Exclusive properties in the heart of
+                                Budapest, curated for true quality enthusiasts.
+                            </p>
+                            <p class="hero-cta" data-i18n="hero.cta">
+                                Your journey to the perfect home starts here.
+                            </p>
+                        </div>
+
+                        <!-- SEARCH INTERFACE: Mimicking the React Search Box -->
+                        <div class="search-wrapper">
+                            <!-- Category Filters -->
+                            <div class="search-tabs">
+                                <button
+                                    class="search-tab active"
+                                    data-i18n="filter.all"
+                                >
+                                    All
+                                </button>
+                                <button
+                                    class="search-tab"
+                                    data-i18n="filter.for-rent"
+                                >
+                                    For Rent
+                                </button>
+                                <button
+                                    class="search-tab"
+                                    data-i18n="filter.for-sale"
+                                >
+                                    For Sale
+                                </button>
+                                <button
+                                    class="search-tab"
+                                    data-i18n="filter.investment"
+                                >
+                                    Investment
+                                </button>
+                            </div>
+
+                            <!-- Main Field Grid -->
+                            <div class="search-box">
+                                <div class="search-field">
+                                    <label
+                                        class="search-label"
+                                        data-i18n="hero.type"
+                                        >Property Type</label
+                                    >
+                                    <select class="search-input">
+                                        <option data-i18n="filter.all-types">
+                                            All Types
+                                        </option>
+                                        <option>Apartment</option>
+                                        <option>House</option>
+                                        <option>Villa</option>
+                                        <option>Commercial</option>
+                                    </select>
+                                </div>
+                                <div class="search-field">
+                                    <label
+                                        class="search-label"
+                                        data-i18n="properties.city"
+                                        >City</label
+                                    >
+                                    <select class="search-input">
+                                        <option data-i18n="search.city.all">
+                                            All Cities
+                                        </option>
+                                        <option>Budapest</option>
+                                    </select>
+                                </div>
+                                <div class="search-field">
+                                    <label class="search-label">District</label>
+                                    <select class="search-input">
+                                        <option data-i18n="search.district.all">
+                                            All Districts
+                                        </option>
+                                        <option>District I</option>
+                                        <option>District V</option>
+                                        <option>District VI</option>
+                                        <option>District VII</option>
+                                        <option>District VIII</option>
+                                        <option>District XIV</option>
+                                    </select>
+                                </div>
+                                <div class="search-field">
+                                    <label
+                                        class="search-label"
+                                        data-i18n="search.minsize"
+                                        >Min Size (m²)</label
+                                    >
+                                    <input
+                                        type="number"
+                                        class="search-input"
+                                        data-i18n-placeholder="search.minsize"
+                                        placeholder="50"
+                                    />
+                                </div>
+                                <div class="search-field">
+                                    <label
+                                        class="search-label"
+                                        data-i18n="search.maxprice"
+                                        >Max Price (Ft)</label
+                                    >
+                                    <input
+                                        type="number"
+                                        class="search-input"
+                                        data-i18n-placeholder="search.maxprice"
+                                        placeholder="300,000,000"
+                                    />
+                                </div>
+                                <button
+                                    class="btn btn-primary search-btn"
+                                    data-i18n="search.listings"
+                                >
+                                    Search Listings
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!--
+                FEATURED PROPERTIES SECTION
+                A dynamic grid that displays a curated list of properties.
+                Populated via AJAX/Fetch from the Express backend API.
+            -->
+                <section class="featured-section" id="properties">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2
+                                class="section-title"
+                                data-i18n="nav.properties"
+                            >
+                                Premium Listings
+                            </h2>
+                            <p
+                                class="section-subtitle"
+                                data-i18n="home.featured.subtitle"
+                            >
+                                Exquisite properties handpicked for the most
+                                discerning clients across the capital.
+                            </p>
+                        </div>
+
+                        <!-- Dynamic Container: JavaScript will inject property cards here -->
+                        <div class="properties-grid" id="featured-grid">
+                            <!-- Content Injected via createPropertyCard() in main.js -->
+                        </div>
+
+                        <div class="section-footer">
+                            <a href="properties.html" class="btn btn-outline"
+                                >Explore All Properties</a
+                            >
+                        </div>
+                    </div>
+                </section>
+
+                <!--
+                SERVICES SECTION
+                Highlighting our professional offerings beyond property sales.
+            -->
+                <section class="services-section" id="services">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title" data-i18n="nav.services">
+                                Our Services
+                            </h2>
+                            <p class="section-subtitle">
+                                Comprehensive premium solutions for all your
+                                professional real estate needs.
+                            </p>
+                        </div>
+
+                        <div class="services-grid">
+                            <!-- Management -->
+                            <div class="service-card">
+                                <div class="service-icon-wrapper">
+                                    <svg
+                                        width="28"
+                                        height="28"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="2"
+                                            y="7"
+                                            width="20"
+                                            height="14"
+                                            rx="2"
+                                            ry="2"
+                                        ></rect>
+                                        <path
+                                            d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"
+                                        ></path>
+                                    </svg>
+                                </div>
+                                <h3 class="service-card-title">
+                                    Property Management
+                                </h3>
+                                <p class="service-card-desc">
+                                    Efficient and reliable management of your
+                                    properties, from boutique tenant screening
+                                    to high-end maintenance.
+                                </p>
+                               <a href=""> <span class="service-link">More Details →</span> </a>
+                            </div>
+                            <!-- Investing -->
+                            <div class="service-card">
+                                <div class="service-icon-wrapper">
+                                    <svg
+                                        width="28"
+                                        height="28"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="23 6 13.5 15.5 8.5 10.5 1 18"
+                                        ></polyline>
+                                        <polyline
+                                            points="17 6 23 6 23 12"
+                                        ></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="service-card-title">
+                                    Investment Consulting
+                                </h3>
+                                <p class="service-card-desc">
+                                    Expert data-driven advice on real estate
+                                    investment opportunities in the flourishing
+                                    Budapest market.
+                                </p>
+                               <a href=""> <span class="service-link">More Details →</span> </a>
+                            </div>
+                            <!-- Buy -->
+                            <div class="service-card">
+                                <div class="service-icon-wrapper">
+                                    <svg
+                                        width="28"
+                                        height="28"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path
+                                            d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                                        ></path>
+                                        <polyline
+                                            points="9 22 9 12 15 12 15 22"
+                                        ></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="service-card-title">Buy Property</h3>
+                                <p class="service-card-desc">
+                                    Finding the perfect high-class home or
+                                    investment property tailored to your
+                                    specific elite requirements.
+                                </p>
+                               <a href=""> <span class="service-link">More Details →</span> </a>
+                            </div>
+                            <!-- Sell -->
+                            <div class="service-card">
+                                <div class="service-icon-wrapper">
+                                    <svg
+                                        width="28"
+                                        height="28"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="2"
+                                            y="4"
+                                            width="20"
+                                            height="16"
+                                            rx="2"
+                                        ></rect>
+                                        <line
+                                            x1="12"
+                                            y1="4"
+                                            x2="12"
+                                            y2="20"
+                                        ></line>
+                                        <line
+                                            x1="2"
+                                            y1="10"
+                                            x2="22"
+                                            y2="10"
+                                        ></line>
+                                    </svg>
+                                </div>
+                                <h3 class="service-card-title">
+                                    Sell Property
+                                </h3>
+                                <p class="service-card-desc">
+                                    Professional targeted marketing and sales
+                                    support to extract the absolute best value
+                                    from your property asset.
+                                </p>
+                                <a href=""> <span class="service-link">More Details →</span> </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!--
+                WHY US SECTION
+                Reinforcing trust and brand excellence through key value propositions.
+            -->
+                <section class="why-us-section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">The REALUXE Standard</h2>
+                        </div>
+
+                        <div class="why-us-grid">
+                            <div class="why-us-item">
+                                <div class="why-us-icon-wrapper">
+                                    <svg
+                                        width="32"
+                                        height="32"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <rect
+                                            x="3"
+                                            y="3"
+                                            width="7"
+                                            height="7"
+                                        ></rect>
+                                        <rect
+                                            x="14"
+                                            y="3"
+                                            width="7"
+                                            height="7"
+                                        ></rect>
+                                        <rect
+                                            x="14"
+                                            y="14"
+                                            width="7"
+                                            height="7"
+                                        ></rect>
+                                        <rect
+                                            x="3"
+                                            y="14"
+                                            width="7"
+                                            height="7"
+                                        ></rect>
+                                    </svg>
+                                </div>
+                                <h3 class="why-us-item-title">
+                                    Exquisite Portfolio
+                                </h3>
+                                <p class="why-us-item-desc">
+                                    Carefully curated selection of only the
+                                    finest high-end properties.
+                                </p>
+                            </div>
+                            <div class="why-us-item">
+                                <div class="why-us-icon-wrapper">
+                                    <svg
+                                        width="32"
+                                        height="32"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <path
+                                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"
+                                        ></path>
+                                    </svg>
+                                </div>
+                                <h3 class="why-us-item-title">
+                                    Bespoke Approach
+                                </h3>
+                                <p class="why-us-item-desc">
+                                    Dedicated multilingual agents focusing on
+                                    your unique lifestyle goals.
+                                </p>
+                            </div>
+                            <div class="why-us-item">
+                                <div class="why-us-icon-wrapper">
+                                    <svg
+                                        width="32"
+                                        height="32"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line
+                                            x1="2"
+                                            y1="12"
+                                            x2="22"
+                                            y2="12"
+                                        ></line>
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                                        ></path>
+                                    </svg>
+                                </div>
+                                <h3 class="why-us-item-title">
+                                    Fluent Support
+                                </h3>
+                                <p class="why-us-item-desc">
+                                    Expert assistance in English, Hungarian, and
+                                    major international languages.
+                                </p>
+                            </div>
+                            <div class="why-us-item">
+                                <div class="why-us-icon-wrapper">
+                                    <svg
+                                        width="32"
+                                        height="32"
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="2"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    >
+                                        <polyline
+                                            points="23 6 13.5 15.5 8.5 10.5 1 18"
+                                        ></polyline>
+                                        <polyline
+                                            points="17 6 23 6 23 12"
+                                        ></polyline>
+                                    </svg>
+                                </div>
+                                <h3 class="why-us-item-title">
+                                    Elite Expertise
+                                </h3>
+                                <p class="why-us-item-desc">
+                                    Deep, authoritative knowledge of the local
+                                    luxury real estate landscape.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- AGENTS SECTION -->
+                <section class="agents-section" id="about">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title" data-i18n="about.title">
+                                Meet Our Experts
+                            </h2>
+                            <p class="section-subtitle">
+                                Dedicated professionals committed to finding
+                                your perfect Budapest home.
+                            </p>
+                        </div>
+                        <div class="agents-grid">
+                            <div class="agent-card-home">
+                                <div
+                                    class="agent-photo"
+                                    style="
+                                        background-image: url(&quot;data/images/agents/agent-1.jpg&quot;);
+                                    "
+                                ></div>
+                                <div class="agent-details">
+                                    <h3 class="agent-name">Sarah Jenkins</h3>
+                                    <p class="agent-role">
+                                        Senior Investment Advisor
+                                    </p>
+                                    <div class="agent-social">
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                                            ></path>
+                                            <polyline
+                                                points="22,6 12,13 2,6"
+                                            ></polyline>
+                                        </svg>
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                                            ></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="agent-card-home">
+                                <div
+                                    class="agent-photo"
+                                    style="
+                                        background-image: url(&quot;data/images/agents/agent-2.jpg&quot;);
+                                    "
+                                ></div>
+                                <div class="agent-details">
+                                    <h3 class="agent-name">Marcus Aurelius</h3>
+                                    <p class="agent-role">
+                                        Luxury Estates Specialist
+                                    </p>
+                                    <div class="agent-social">
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                                            ></path>
+                                            <polyline
+                                                points="22,6 12,13 2,6"
+                                            ></polyline>
+                                        </svg>
+                                        <svg
+                                            width="18"
+                                            height="18"
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2"
+                                        >
+                                            <path
+                                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                                            ></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!--
+                CONTACT / INQUIRY SECTION
+                Direct channel for user engagement.
+                Connects to the Express backend for secure data submission.
+            -->
+                <section class="contact-section" id="contact">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2 class="section-title">Send An Inquiry</h2>
+                            <p class="section-subtitle">
+                                Interested in a premium property or have a
+                                question? Our concierge team is ready to assist.
+                            </p>
+                        </div>
+
+                        <div class="contact-grid">
+                            <!-- Submission Form -->
+                            <form class="contact-form" id="contact-form">
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label class="form-label"
+                                            >Full Name</label
+                                        >
+                                        <input
+                                            type="text"
+                                            class="form-input"
+                                            placeholder="Your Name"
+                                            required
+                                        />
+                                    </div>
+                                    <div class="form-field">
+                                        <label class="form-label"
+                                            >Email Address</label
+                                        >
+                                        <input
+                                            type="email"
+                                            class="form-input"
+                                            placeholder="your@email.com"
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label"
+                                        >Phone Number (Optional)</label
+                                    >
+                                    <input
+                                        type="tel"
+                                        class="form-input"
+                                        placeholder="+36 -- --- ----"
+                                    />
+                                </div>
+                                <div class="form-field">
+                                    <label class="form-label">Message</label>
+                                    <textarea
+                                        class="form-input form-textarea"
+                                        placeholder="Describe your real estate requirements..."
+                                        required
+                                    ></textarea>
+                                </div>
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary submit-btn"
+                                >
+                                    Send Inquiry
+                                </button>
+                            </form>
+
+                            <!-- Immediate Contact Details -->
+                            <div class="contact-info-cards">
+                                <div class="info-card">
+                                    <h3 class="info-card-title">
+                                        Premium Office
+                                    </h3>
+                                    <p class="info-card-text">Klauzál u. 33.</p>
+                                    <p class="info-card-text">
+                                        Budapest 1072, Hungary
+                                    </p>
+                                </div>
+                                <div class="info-card">
+                                    <h3 class="info-card-title">
+                                        Hungarian Private Line
+                                    </h3>
+                                    <a
+                                        href="tel:+36302274402"
+                                        class="info-card-link"
+                                        >+36 30 227 4402</a
+                                    >
+                                </div>
+                                <div class="info-card">
+                                    <h3 class="info-card-title">
+                                        English Private Line
+                                    </h3>
+                                    <a
+                                        href="tel:+36705963558"
+                                        class="info-card-link"
+                                        >+36 70 596 3558</a
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- GLOBAL FOOTER -->
+            <footer class="footer">
+                <div class="container">
+                    <p data-i18n="footer.text">
+                        &copy; 2026 REALUXE Premium Real Estate. Handcrafted
+                        with obsession for quality.
+                    </p>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Application Controller -->
+        <script src="js/main.js" type="module" defer></script>
+    </body>
+</html>

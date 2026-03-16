@@ -1,0 +1,268 @@
+    <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | REALUXE Premium Real Estate</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--color-bg);
+        }
+        
+        .admin-sidebar {
+            width: 280px;
+            background-color: var(--color-surface);
+            border-right: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sidebar-logo {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            color: #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-family: var(--font-heading);
+        }
+        
+        .sidebar-title { font-weight: 800; font-size: 1.25rem; color: var(--color-text); }
+        
+        .sidebar-nav { flex: 1; padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+        
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.875rem 1rem;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            color: var(--color-text-muted);
+            font-weight: 600;
+            transition: all var(--transition-fast);
+        }
+        .sidebar-link:hover { background: var(--color-bg); color: var(--color-text); }
+        .sidebar-link.active { background: var(--color-primary); color: #fff; }
+        
+        .sidebar-footer { padding: 1.5rem; border-top: 1px solid var(--color-border); }
+        .logout-btn { 
+            width: 100%; text-align: left; background: none; border: none; 
+            color: #dc2626; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+        }
+        
+        .admin-main { flex: 1; margin-left: 280px; padding: 3rem; }
+        
+        .admin-topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+        .welcome-text h1 { font-size: 1.75rem; font-weight: 800; color: var(--color-text); }
+        .welcome-text p { color: var(--color-text-muted); }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { 
+            padding: 2rem; background: var(--color-surface); border-radius: var(--radius-xl); 
+            border: 1px solid var(--color-border-light); box-shadow: var(--shadow-sm);
+        }
+        .stat-label { font-size: 0.875rem; color: var(--color-text-muted); margin-bottom: 0.5rem; font-weight: 600; }
+        .stat-value { font-size: 2rem; font-weight: 800; color: var(--color-text); }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+        @media (min-width: 1200px) { .dashboard-grid { grid-template-columns: 2fr 1fr; } }
+        
+        .panel { 
+            background: var(--color-surface); border-radius: var(--radius-xl); 
+            border: 1px solid var(--color-border-light); overflow: hidden;
+        }
+        .panel-header { padding: 1.5rem 2rem; border-bottom: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; }
+        .panel-title { font-weight: 700; font-size: 1.125rem; }
+        
+        .inquiry-list { list-style: none; }
+        .inquiry-item { 
+            padding: 1.5rem 2rem; border-bottom: 1px solid var(--color-border-light); 
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .inquiry-item:last-child { border-bottom: none; }
+        .inquiry-info h4 { font-size: 1rem; margin-bottom: 0.25rem; }
+        .inquiry-info p { font-size: 0.875rem; color: var(--color-text-muted); }
+        .inquiry-badge { 
+            padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.75rem; font-weight: 700; 
+            background: #dcfce7; color: #166534; 
+        }
+        
+        .theme-toggle-admin {
+            padding: 0.5rem; border-radius: var(--radius-md); background: var(--color-surface);
+            border: 1px solid var(--color-border); cursor: pointer; color: var(--color-text-muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">R+</div>
+                <span class="sidebar-title" data-i18n="admin.title">REALUXE Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="admin.html" class="sidebar-link active" data-i18n="nav.dashboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                    Dashboard
+                </a>
+                <a href="#" class="sidebar-link" data-i18n="admin.properties">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    Properties
+                </a>
+                <a href="#" class="sidebar-link" data-i18n="admin.inquiries">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    Inquiries
+                </a>
+                <a href="#" class="sidebar-link" data-i18n="admin.users">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    Users
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="admin-logout">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                    Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <div class="welcome-text">
+                    <h1 id="admin-name">Welcome, Admin</h1>
+                    <p>Here's what's happening with REALUXE today.</p>
+                </div>
+                <div class="topbar-actions">
+                    <button id="admin-theme-toggle" class="theme-toggle-admin">🌙</button>
+                </div>
+            </header>
+
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p class="stat-label" data-i18n="admin.properties-total">Total Properties</p>
+                    <p class="stat-value" id="stat-properties">0</p>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label" data-i18n="admin.inquiries-active">Active Inquiries</p>
+                    <p class="stat-value" id="stat-inquiries">0</p>
+                </div>
+                <div class="stat-card">
+                    <p class="stat-label" data-i18n="admin.users-registered">Registered Users</p>
+                    <p class="stat-value" id="stat-users">0</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title" data-i18n="admin.recent-inquiries">Recent Inquiries</h3>
+                        <a href="#" style="font-size: 0.875rem; color: var(--color-primary); font-weight: 700;" data-i18n="admin.view-all">View All</a>
+                    </div>
+                    <ul class="inquiry-list" id="recent-inquiries-list">
+                        <!-- Injected via JS -->
+                    </ul>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title" data-i18n="admin.system-status">System Status</h3>
+                    </div>
+                    <div style="padding: 2rem;">
+                        <p style="margin-bottom: 1rem; font-size: 0.875rem;">Backend Server: <span style="color: #166534; font-weight: 700;">ONLINE</span></p>
+                        <p style="font-size: 0.875rem;">Database Sync: <span style="color: #166534; font-weight: 700;">STABLE</span></p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { auth } from './js/auth.js';
+        import { i18n } from './js/i18n.js';
+
+        // Initialize i18n
+        i18n.init();
+
+        // Protected Route Check
+        if (!auth.isAdmin()) {
+            window.location.href = 'login.html';
+        }
+
+        const user = auth.getUser();
+        if (user) document.getElementById('admin-name').textContent = `Welcome, ${user.name}`;
+
+        // Fetch Stats
+        const loadStats = async () => {
+            try {
+                const response = await fetch('http://localhost:5000/api/admin/stats');
+                const data = await response.json();
+                
+                document.getElementById('stat-properties').textContent = data.propertiesCount;
+                document.getElementById('stat-inquiries').textContent = data.inquiriesCount;
+                document.getElementById('stat-users').textContent = data.usersCount;
+
+                const list = document.getElementById('recent-inquiries-list');
+                list.innerHTML = data.recentInquiries.map(inq => `
+                    <li class="inquiry-item">
+                        <div class="inquiry-info">
+                            <h4>${inq.name}</h4>
+                            <p>${inq.propertyTitle} - ${new Date(inq.createdAt).toLocaleDateString()}</p>
+                        </div>
+                        <span class="inquiry-badge">${inq.status.toUpperCase()}</span>
+                    </li>
+                `).join('');
+                
+            } catch (error) {
+                console.error('Failed to load stats', error);
+            }
+        };
+
+        loadStats();
+
+        // Logout
+        document.getElementById('admin-logout').addEventListener('click', () => {
+            auth.logout();
+        });
+
+        // Theme Toggle
+        const themeBtn = document.getElementById('admin-theme-toggle');
+        let currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-theme', currentTheme);
+        themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+            themeBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+        });
+    </script>
+</body>
+</html>

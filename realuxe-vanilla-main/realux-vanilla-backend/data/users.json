@@ -1,0 +1,10 @@
+[
+  {
+    "id": "user-1771679398707",
+    "name": "Relux Admin",
+    "email": "admin@relux.hu",
+    "password": "admin123",
+    "role": "admin",
+    "createdAt": "2026-02-21T13:09:58.707Z"
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "prop-1",
+    "slug": "luxury-apartment-near-basilica",
+    "title": {
+      "en": "Luxury Apartment with Balconies Near the Basilica",
+      "hu": "Luxuslakás erkélyekkel a Bazilika közelében"
+    },
+    "price": 319000000,
+    "pricePerSqm": 3190000,
+    "currency": "HUF",
+    "size": 100,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "propertyType": "Apartment",
+    "status": "for_sale",
+    "city": "Budapest",
+    "address": "Október 6. utca",
+    "images": [
+      "data/images/properties/prop-1-1.jpg",
+      "data/images/properties/prop-1-2.jpg",
+      "data/images/properties/prop-1-3.jpg"
+    ],
+    "tags": ["Luxury", "Renovated", "Featured"]
+  },
+  {
+    "id": "prop-2",
+    "slug": "airbnb-apartment-big-terrace-district-6",
+    "title": {
+      "en": "Airbnb Apartment with Big Terrace for Sale in District 6",
+      "hu": "Airbnb lakás nagy terasszal eladó a VI. kerületben"
+    },
+    "price": 265000000,
+    "pricePerSqm": 2650000,
+    "currency": "HUF",
+    "size": 100,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "propertyType": "Apartment",
+    "status": "for_sale",
+    "city": "Budapest",
+    "address": "Teréz körút",
+    "images": [
+      "data/images/properties/prop-2-1.jpg",
+      "data/images/properties/prop-2-2.jpg",
+      "data/images/properties/prop-2-3.jpg"
+    ],
+    "tags": ["Investment", "Luxury", "Renovated"]
+  },
+  {
+    "id": "prop-3",
+    "slug": "property-72nm-terrace-corvin-quarter",
+    "title": {
+      "en": "Property for Sale with 72m² Terrace in the Corvin Quarter",
+      "hu": "Eladó ingatlan 72m²-es terasszal a Corvin negyedben"
+    },
+    "price": 149900000,
+    "pricePerSqm": 1561458,
+    "currency": "HUF",
+    "size": 96,
+    "bedrooms": 2,
+    "bathrooms": 2,
+    "propertyType": "Apartment",
+    "status": "for_sale",
+    "city": "Budapest",
+    "address": "Corvin sétány",
+    "images": [
+      "data/images/properties/prop-3-1.jpg",
+      "data/images/properties/prop-3-2.jpg",
+      "data/images/properties/prop-3-3.jpg"
+    ],
+    "tags": ["Luxury"]
+  },
+  {
+    "id": "prop-4",
+    "slug": "renovated-apartment-balcony-downtown",
+    "title": {
+      "en": "Renovated Apartment with Balcony in Downtown Budapest",
+      "hu": "Felújított lakás erkéllyel Budapest belvárosában"
+    },
+    "price": 114900000,
+    "pricePerSqm": 1511842,
+    "currency": "HUF",
+    "size": 76,
+    "bedrooms": 2,
+    "bathrooms": 1.5,
+    "propertyType": "Apartment",
+    "status": "for_sale",
+    "city": "Budapest",
+    "address": "Váci utca",
+    "images": [
+      "data/images/properties/prop-4-1.jpg",
+      "data/images/properties/prop-4-2.jpg",
+      "data/images/properties/prop-4-3.jpg"
+    ],
+    "tags": ["Investment", "Renovated"]
+  }
+]
